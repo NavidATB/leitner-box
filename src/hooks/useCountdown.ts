@@ -20,13 +20,9 @@ export function useCountdown(
   });
 
   useEffect(() => {
-    if (!active) {
-      setRemaining(totalSeconds);
-      return;
-    }
+    if (!active) return;
 
     const endsAt = Date.now() + totalSeconds * 1000;
-    setRemaining(totalSeconds);
 
     let intervalId = 0;
     const tick = () => {
@@ -46,5 +42,5 @@ export function useCountdown(
     };
   }, [active, totalSeconds, resetKey]);
 
-  return remaining;
+  return active ? remaining : totalSeconds;
 }
