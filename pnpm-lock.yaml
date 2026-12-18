@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@fontsource/vazirmatn':
+        specifier: ^5.3.1
+        version: 5.3.1
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -41,6 +44,9 @@ importers:
         version: 8.4.3(@types/node@26.6.12)
 
 packages:
+
+  '@fontsource/vazirmatn@5.3.1':
+    resolution: {integrity: sha512-FLDgsKsNRbybRT36LLUfHra3EOWqMM5ZFhnjEdZSmWmXtGq6k/ZtHqUhxQHu2ZajjSiQK9x/XGmtmk45dDkHqA==}
 
   '@oxc-project/types@0.161.0':
     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
@@ -652,6 +658,8 @@ packages:
         optional: true
 
 snapshots:
+
+  '@fontsource/vazirmatn@5.3.1': {}
 
   '@oxc-project/types@0.161.0': {}
 
