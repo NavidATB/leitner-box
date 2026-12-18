@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { EmptyState } from '../components/EmptyState';
 import { useCountdown } from '../hooks/useCountdown';
-import { useApp } from '../state/AppContext';
+import { useApp } from '../state/appContext';
 import type { AnswerResult } from '../types';
 
 const TIMED_SECONDS = 15;

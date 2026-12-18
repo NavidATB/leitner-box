@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { EmptyState } from '../components/EmptyState';
 import { formatDateTime } from '../lib/date';
 import { isDue } from '../lib/leitner';
-import { useApp } from '../state/AppContext';
+import { useApp } from '../state/appContext';
 
 type StatusFilter = 'all' | 'due' | 'notdue';
 

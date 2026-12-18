@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { EmptyState } from '../components/EmptyState';
 import { formatDuration } from '../lib/date';
 import { computeSessionStats } from '../lib/sessionStats';
-import { useApp } from '../state/AppContext';
+import { useApp } from '../state/appContext';
 
 export function ResultPage() {
   const { session, decks, clearSession } = useApp();

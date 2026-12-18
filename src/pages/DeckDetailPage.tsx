@@ -7,7 +7,7 @@ import { EmptyState } from '../components/EmptyState';
 import { reconstructClozeText } from '../lib/cloze';
 import { formatDateTime } from '../lib/date';
 import { isDue } from '../lib/leitner';
-import { useApp } from '../state/AppContext';
+import { useApp } from '../state/appContext';
 import type { Flashcard, SessionMode } from '../types';
 
 export function DeckDetailPage() {

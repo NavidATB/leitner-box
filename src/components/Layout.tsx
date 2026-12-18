@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { useApp } from '../state/AppContext';
+import { useApp } from '../state/appContext';
 
 export function Layout() {
   const { session } = useApp();

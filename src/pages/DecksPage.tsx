@@ -4,7 +4,7 @@ import { ConfirmDialog } from '../components/ConfirmDialog';
 import { DeckForm } from '../components/DeckForm';
 import { EmptyState } from '../components/EmptyState';
 import { isDue } from '../lib/leitner';
-import { useApp } from '../state/AppContext';
+import { useApp } from '../state/appContext';
 import type { Deck } from '../types';
 
 interface DeckStat {

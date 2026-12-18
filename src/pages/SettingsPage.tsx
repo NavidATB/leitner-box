@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { BOX_INTERVALS_DAYS } from '../lib/leitner';
-import { useApp } from '../state/AppContext';
+import { useApp } from '../state/appContext';
 import type { Box } from '../types';
 
 interface Message {
