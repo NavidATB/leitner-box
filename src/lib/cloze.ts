@@ -55,8 +55,11 @@ export function buildClozeQuestion(text: string, targetIndex: number): string {
  * Each card hides exactly one blank (`____`), so replacing it with `[[answer]]`
  * restores the source text.
  */
-export function reconstructClozeText(cards: { question: string; answer: string }[]): string {
+export function reconstructClozeText(
+  cards: { question: string; answer: string; clozeTemplate?: string }[],
+): string {
   const first = cards[0];
   if (!first) return '';
+  if (first.clozeTemplate) return first.clozeTemplate;
   return first.question.replace('____', `[[${first.answer}]]`);
 }

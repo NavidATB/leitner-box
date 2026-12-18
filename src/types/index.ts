@@ -19,6 +19,8 @@ export interface Flashcard {
   clozeGroupId?: string;
   /** The blank content this cloze card hides (used when re-parsing edits). */
   clozeBlank?: string;
+  /** The original cloze template (with all [[...]] blanks) for editing. */
+  clozeTemplate?: string;
 }
 
 export type SessionMode = 'normal' | 'timed';

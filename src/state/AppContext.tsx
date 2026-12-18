@@ -198,6 +198,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         createdAt,
         clozeGroupId: groupId,
         clozeBlank: blank,
+        clozeTemplate: text,
       }));
       setData((prev) => ({ ...prev, cards: [...prev.cards, ...newCards] }));
       return { ok: true };
@@ -228,7 +229,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         const question = buildClozeQuestion(text, index);
         if (reused) {
           // Preserve box and nextReviewAt for cards that still exist.
-          return { ...reused, question, answer: blank, clozeBlank: blank };
+          return { ...reused, question, answer: blank, clozeBlank: blank, clozeTemplate: text };
         }
         return {
           id: createId(),
@@ -240,6 +241,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           createdAt,
           clozeGroupId: groupId,
           clozeBlank: blank,
+          clozeTemplate: text,
         };
       });
 

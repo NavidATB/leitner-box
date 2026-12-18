@@ -41,6 +41,7 @@ export function isFlashcard(value: unknown): value is Flashcard {
   if (!validCore) return false;
   if (value.clozeGroupId !== undefined && !isNonEmptyString(value.clozeGroupId)) return false;
   if (value.clozeBlank !== undefined && typeof value.clozeBlank !== 'string') return false;
+  if (value.clozeTemplate !== undefined && typeof value.clozeTemplate !== 'string') return false;
   return true;
 }
 
