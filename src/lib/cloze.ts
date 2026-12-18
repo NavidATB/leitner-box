@@ -31,6 +31,9 @@ export function parseCloze(text: string): ClozeParseResult {
   if (blanks.length === 0) {
     return { ok: false, error: 'متن معتبر شامل جای خالی نیست.' };
   }
+  if (blanks.length !== openCount) {
+    return { ok: false, error: 'ساختار جای خالی نامعتبر است (جای خالی تودرتو مجاز نیست).' };
+  }
   return { ok: true, blanks };
 }
 
