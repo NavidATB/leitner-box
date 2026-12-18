@@ -12,6 +12,8 @@ interface TestResult {
   correct: boolean;
 }
 
+type Phase = 'test' | 'feedback' | 'done';
+
 export function WrittenTestPage() {
   const { id = '' } = useParams();
   const { decks, cards } = useApp();
@@ -21,7 +23,7 @@ export function WrittenTestPage() {
   const [index, setIndex] = useState(0);
   const [input, setInput] = useState('');
   const [results, setResults] = useState<TestResult[]>([]);
-  const [phase, setPhase] = useState<'test' | 'done'>('test');
+  const [phase, setPhase] = useState<Phase>('test');
 
   if (!deck) {
     return (
@@ -79,10 +81,15 @@ export function WrittenTestPage() {
       },
     ]);
     setInput('');
+    setPhase('feedback');
+  };
+
+  const goNext = () => {
     if (index + 1 >= deckCards.length) {
       setPhase('done');
     } else {
       setIndex(index + 1);
+      setPhase('test');
     }
   };
 
@@ -140,6 +147,48 @@ export function WrittenTestPage() {
   }
 
   const current = deckCards[index];
+  const lastResult = results[results.length - 1];
+
+  if (phase === 'feedback' && lastResult) {
+    return (
+      <div className="page study-page">
+        <div className="study-header">
+          <div>
+            <Link to={`/decks/${id}`} className="back-link">
+              ← {deck.name}
+            </Link>
+            <div className="study-header__badges">
+              <span className="badge">آزمون نوشتاری</span>
+              <span className={`badge ${lastResult.correct ? 'badge--cloze' : 'badge--due'}`}>
+                {lastResult.correct ? 'درست' : 'غلط'}
+              </span>
+              <span className="badge">
+                سؤال {index + 1} از {deckCards.length}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div className="study-card">
+          <p className="study-card__question">{lastResult.question}</p>
+          <div className="study-card__answer">
+            <span className="study-card__answer-label">پاسخ شما</span>
+            <p>{lastResult.userAnswer || '—'}</p>
+          </div>
+          <div className="study-card__answer">
+            <span className="study-card__answer-label">پاسخ درست</span>
+            <p>{lastResult.correctAnswer}</p>
+          </div>
+        </div>
+
+        <div className="study-actions">
+          <button type="button" className="btn btn--primary btn--large" onClick={goNext}>
+            {index + 1 >= deckCards.length ? 'پایان آزمون' : 'سؤال بعدی'}
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="page study-page">
