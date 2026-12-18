@@ -16,6 +16,12 @@ All data is stored in the browser's **LocalStorage**; there is no backend.
 ## Tech stack
 - Vite, React, TypeScript, React Router, pnpm
 
+## Dependencies rationale
+- **react-router-dom** — client-side routing between the required pages
+  (decks, flashcards, study sessions, all cards, settings).
+- **@fontsource/vazirmatn** — self-hosted Vazirmatn (وزیرمتن) font for proper Persian
+  typography, bundled locally so the app works fully offline with no external CDN.
+
 ## Getting started
 ```bash
 pnpm install
