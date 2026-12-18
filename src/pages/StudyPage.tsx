@@ -152,7 +152,7 @@ export function StudyPage() {
             className="btn btn--success btn--large"
             onClick={() => submit('correct')}
           >
-            بلد بودم
+            بلدم بودم
           </button>
           <button
             type="button"
