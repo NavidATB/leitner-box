@@ -46,3 +46,4 @@ PRD.md  AGENTS.md
 ## Docs
 - `PRD.md` — product requirements & definition of done
 - `AGENTS.md` — rules for AI agents working on this repo
+- `report.pdf` — project report (data structure, logic/UI separation, agent workflow)
