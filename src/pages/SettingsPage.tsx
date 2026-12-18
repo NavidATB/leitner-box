@@ -15,6 +15,7 @@ export function SettingsPage() {
   const { settings, updateSettings, exportJson, importJson, resetAll } = useApp();
   const [message, setMessage] = useState<Message | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [busy, setBusy] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const handleExport = () => {
@@ -30,6 +31,7 @@ export function SettingsPage() {
   };
 
   const handleImportFile = async (file: File) => {
+    setBusy(true);
     try {
       const text = await file.text();
       const result = importJson(text);
@@ -40,6 +42,8 @@ export function SettingsPage() {
       }
     } catch {
       setMessage({ type: 'error', text: 'خواندن فایل ممکن نشد.' });
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -57,6 +61,7 @@ export function SettingsPage() {
           {message.text}
         </p>
       )}
+      {busy && <p className="notice">در حال خواندن فایل…</p>}
 
       <section className="panel">
         <h2 className="panel__title">حالت آزمایشی</h2>
@@ -101,15 +106,16 @@ export function SettingsPage() {
           مجموعه‌ها و فلش‌کارت‌ها را به‌صورت JSON ذخیره یا بازیابی کنید. فایل نامعتبر پذیرفته نمی‌شود.
         </p>
         <div className="form__actions">
-          <button type="button" className="btn btn--secondary" onClick={handleExport}>
+          <button type="button" className="btn btn--secondary" onClick={handleExport} disabled={busy}>
             خروجی JSON
           </button>
           <button
             type="button"
             className="btn btn--secondary"
             onClick={() => fileRef.current?.click()}
+            disabled={busy}
           >
-            ورود از فایل
+            {busy ? 'در حال ورود…' : 'ورود از فایل'}
           </button>
           <input
             ref={fileRef}
